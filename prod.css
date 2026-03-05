@@ -1,0 +1,330 @@
+:root {
+  /* VINTAGE COLOR PALETTE */
+  --vintage-bg: #F5F0E1;          /* cream */
+  --vintage-primary: #2E2B24;     /* dark brown */
+  --vintage-accent: #E8B03B;      /* mustard yellow */
+  --vintage-gray: #7D7A6E;        /* soft gray */
+  --vintage-shadow: #00000033;
+}
+
+/* GLOBAL STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* BODY */
+body {
+  background: var(--vintage-bg);
+  color: var(--vintage-primary);
+  animation: pageFade 0.8s ease-in-out;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: url("images/grain.png");
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+}
+
+/* NAVBAR */
+.navbar{
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  background: var(--vintage-primary);
+  animation: navSlide 0.7s ease-out;
+}
+
+@keyframes navSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-links{
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+a{
+  color: var(--vintage-bg);
+  /* margin: 20px; */
+  text-decoration: none;
+  transition: 0.2s ease;
+  font-weight: bold;
+}
+
+a:hover{
+  color: var(--vintage-accent);
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* VINTROSTORE JITTER ANIMATION */
+@keyframes jitter {
+  0% { transform: rotate(0deg) translateX(0); }
+  15% { transform: rotate(-2deg) translateX(-2px); }
+  30% { transform: rotate(2deg) translateX(2px); }
+  45% { transform: rotate(-2deg) translateX(2px); }
+  60% { transform: rotate(2deg) translateX(-2px); }
+  75% { transform: rotate(-1deg) translateX(1px); }
+  100% { transform: rotate(0deg) translateX(0); }
+}
+
+.logo:hover {
+  animation: jitter 0.6s infinite;
+  cursor: pointer;
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 120px 20px;
+  color: var(--vintage-bg);
+  
+  /* Hero background with overlay */
+  background-image:
+    linear-gradient(rgba(46,43,36,0.5), rgba(46,43,36,0.5)),
+    url("images/rabie-madaci-skx1Rn6LW9I-unsplash.jpg");
+    
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: sepia(0.1) contrast(1.05) brightness(0.95);
+}
+
+.hero h2 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  animation: heroTitle 1s ease forwards;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  opacity: 0.9;
+  animation: heroText 1.3s ease forwards;
+}
+
+.hero button {
+  margin-top: 25px;
+  padding: 14px 36px;
+  background: var(--vintage-accent);
+  border: none;
+  color: var(--vintage-primary);
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background 0.2s;
+  animation: heroBtn 1.6s ease forwards;
+}
+
+@keyframes heroTitle {
+  from { opacity: 0; letter-spacing: 10px; }
+  to { opacity: 1; letter-spacing: 2px; }
+}
+
+@keyframes heroText {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 0.9; transform: translateY(0); }
+}
+
+@keyframes heroBtn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.hero button:hover {
+  background: #d79c2b;
+}
+
+/* PRODUCTS */
+.products {
+  padding: 70px 40px;
+}
+
+.products h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+/* PRODUCT CARD - VINTAGE STYLE */
+.product-card {
+  background: var(--vintage-bg);
+  border: 1px solid #D1C7B7; /* muted brown */
+  padding: 22px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 2px 2px 8px var(--vintage-shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(232,176,59,0.15),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.product-card:hover::after {
+  opacity: 1;
+}
+
+.product-card:hover {
+  transform: translateY(-5px) rotate(-0.5deg);
+  box-shadow: 4px 4px 12px var(--vintage-shadow);
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  filter: sepia(0.1) contrast(1.05);
+  margin-bottom: 15px;
+}
+
+.product-card h3 {
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: var(--vintage-primary);
+}
+
+.product-card p.price {
+  color: var(--vintage-gray);
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.product-card button {
+  padding: 10px 22px;
+  background: var(--vintage-accent);
+  color: var(--vintage-primary);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.product-card button:hover {
+  background: #d79c2b;
+}
+
+/* FOOTER-SECTION */
+.footer{
+    width: 100%;
+    background: black;
+    animation: footerUp 1s ease;
+}
+.footer .footer-row{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3.5rem;
+    padding: 60px;
+}
+.footer-row .footer-col h4{
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+.footer-col .Links{
+    margin-top: 20px;
+}
+.footer-col .Links li{
+    list-style: none;
+    margin-bottom: 10px;
+}
+.footer-col .Links li a{
+    text-decoration: none;
+    color: #bfbfbf;
+}
+.footer-col .Links li a:hover{
+    color: #fff;
+}
+.footer-col p{
+    margin: 20px 0;
+    color: #bfbfbf;
+    max-width: 300px;
+}
+input{
+    padding: 10px;
+    font-size: 10px;
+}
+.subscribe{
+    border: 1px solid rgb(230, 131, 11);
+    border-radius: 5%;
+}
+.email{
+    background-color: transparent;
+    border: 1px solid rgb(230, 131, 11);
+    border-radius: 7px;
+    color: #bfbfbf;
+}
+.social-icons{
+    margin-top: 20px;
+}
+.footer-col form button{
+    background: #fff;
+    outline: none;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+.footer-col .icons{
+    display: flex;
+    margin-top: 10px;
+    gap: 50px;
+    cursor: pointer;
+}
+.footer-col .icons i{
+    color: #afb6c7;
+}
+.footer-col .icons i:hover{
+    color: rgb(230, 131, 11);
+}

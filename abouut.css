@@ -1,0 +1,345 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:'Times New Roman', Times, serif ;
+}
+
+body{
+    background-image: url(img/M.O.G\ 9.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
+.header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.navbar{
+    display: flex;
+    align-items: center;
+    background-color: black;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    animation: dropDown 0.8s ease forwards;
+}
+
+.navbar .logo a{
+    font-size: 1.8rem;
+    text-decoration: none;
+    color: #fff;
+}
+
+.navbar .links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 35px;
+}
+
+.navbar .logo a:hover{
+    color: red;
+}
+
+.navbar .links a{
+    font-weight: 500;
+    font-size: 3vh;
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 0;
+    transition: 0.2s ease;
+}
+
+.navbar .links a:hover{
+    color: red;
+}
+
+.hero-section {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 95vh;
+    padding: 0 15px;
+    max-width: 1200px;
+    margin: auto;
+    animation: fadeInUp 1.2s ease forwards;
+}
+
+.hero-section .hero{
+    max-width: 50%;
+    color: #fff;
+}
+.hero h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    animation: slideInLeft 1s ease forwards;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #fff;
+    font-family: 'Times New Roman', Times, serif;
+    animation: slideInRight 1.2s ease forwards;
+}
+
+.about-us {
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  padding: 90px 0;
+}
+
+.pic {
+  height: auto;
+  width: 400px;
+  border-radius: 12px;
+  opacity: 0;
+  animation: zoomIn 1s ease forwards;
+  animation-delay: 0.3s;
+}
+
+.about {
+  width: 1130px;
+  max-width: 85%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.text {
+  width: 540px;
+  font-family: 'Times New Roman', Times, serif;
+  opacity: 0;
+  animation: fadeInRight 1s ease forwards;
+  animation-delay: 0.6s;
+}
+
+.text h2 {
+  color: #fff;
+  font-size: 90px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.text h5 {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+span {
+  color: #fff;
+}
+
+.text p {
+  color: #fff;
+  font-size: 18px;
+  line-height: 25px;
+  letter-spacing: 1px;
+}
+
+.data {
+  margin-top: 30px;
+}
+
+.hire {
+  font-size: 18px;
+  background: black;
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 6px;
+  transition: 0.5s;
+  position: relative;
+  overflow: hidden;
+}
+
+.hire:hover {
+  background: red;
+  animation: pulse 0.6s ease-in-out;
+}
+
+/* FOOTER-SECTION */
+.footer{
+    width: 100%;
+    background: black;
+    margin-top: 10vh;
+    animation: fadeInUp 1.5s ease forwards;
+}
+
+.footer .footer-row{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3.5rem;
+    padding: 60px;
+}
+
+.footer-row .footer-col h4{
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.footer-col .Links{
+    margin-top: 20px;
+}
+
+.footer-col .Links li{
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+.footer-col .Links li a{
+    text-decoration: none;
+    color: #bfbfbf;
+}
+
+.footer-col .Links li a:hover{
+    color: #fff;
+}
+
+.footer-col p{
+    margin: 20px 0;
+    color: #bfbfbf;
+    max-width: 300px;
+}
+
+input{
+    padding: 10px;
+    font-size: 10px;
+}
+
+.subscribe{
+    border: 1px solid rgb(230, 131, 11);
+    border-radius: 5%;
+}
+
+.email{
+    background-color: transparent;
+    border: 1px solid rgb(230, 131, 11);
+    border-radius: 7px;
+    color: #bfbfbf;
+}
+
+.social-icons{
+    margin-top: 20px;
+}
+
+.footer-col form button{
+    background: #fff;
+    outline: none;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2 ease;
+}
+
+.footer-col .icons{
+    display: flex;
+    margin-top: 10px;
+    gap: 50px;
+    cursor: pointer;
+}
+
+.footer-col .icons i{
+    color: #afb6c7;
+}
+
+.footer-col .icons i:hover{
+    color: rgb(230, 131, 11);
+}
+
+*{
+    scroll-behavior: smooth;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dropDown {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
